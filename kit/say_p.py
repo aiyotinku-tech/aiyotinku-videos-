@@ -5,7 +5,7 @@ import sys,json,re,subprocess,os,argparse,logging
 import numpy as np,soundfile as sf
 logging.disable(logging.WARNING)
 p=argparse.ArgumentParser();p.add_argument('proj');p.add_argument('--cast');a=p.parse_args();HERE='/mnt/skills/plugins/what-if-indian-videos'
-C=json.load(open(HERE+'/voices/cast.json'));cast=C["casts"][a.cast or C["use"]];cast["P"]={"voice":{"hm_omega":0.6,"bm_george":0.4},"hz":118,"speed":0.9,"range":1.3,"head":0.86};cast["K"]={"voice":{"af_bella":0.55,"af_heart":0.45},"hz":300,"speed":1.12,"range":2.1,"head":1.06};H=os.path.expanduser('~/.whatif/');os.chdir(a.proj);S=json.load(open('script.json'));sr=48000
+C=json.load(open(HERE+'/voices/cast.json'));cast=C["casts"][a.cast or C["use"]];cast["P"]={"voice":{"bm_george":0.5,"hm_omega":0.5},"hz":132,"speed":1.0,"range":1.55,"head":0.9};cast["K"]={"voice":{"af_bella":0.55,"af_heart":0.45},"hz":300,"speed":1.12,"range":2.1,"head":1.06};H=os.path.expanduser('~/.whatif/');os.chdir(a.proj);S=json.load(open('script.json'));sr=48000
 from kokoro_onnx import Kokoro
 from pocketsphinx import Decoder,Config
 K=Kokoro(H+'kokoro.onnx',H+'kokoro-voices.bin')
